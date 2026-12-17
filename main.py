@@ -1,8 +1,21 @@
 import sys
 import primelist
 
-left = int(sys.argv[1])
-right = int(sys.argv[2])
+if len(sys.argv) < 3:
+    print("Missing parameters", file=sys.stderr)
+    sys.exit(1)
+
+try:
+    left = int(sys.argv[1])
+except ValueError:
+    print("A must be an integer", file=sys.stderr)
+    sys.exit(2)
+
+try:
+    right = int(sys.argv[2])
+except ValueError:
+    print("B must be an integer", file=sys.stderr)
+    sys.exit(2)
 
 r = primelist.prime_list(left, right)
 
