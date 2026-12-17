@@ -17,6 +17,18 @@ except ValueError:
     print("B must be an integer", file=sys.stderr)
     sys.exit(2)
 
+if left < 1:
+    print("A must be a natural number", file=sys.stderr)
+    sys.exit(3)
+
+if right < 1:
+    print("B must be a natural number", file=sys.stderr)
+    sys.exit(3)
+
+if right < left:
+    print("B must not be less than A", file=sys.stderr)
+    sys.exit(3)
+
 r = primelist.prime_list(left, right)
 
 for n in r:
