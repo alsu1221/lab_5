@@ -10,35 +10,33 @@ class ErrorCode(IntEnum):
     INVALID_VALUE = 3
 
 
-if len(sys.argv) < 3:
-    print("Missing parameters", file=sys.stderr)
-    sys.exit(ErrorCode.NOT_ENOUGH_ARGUMENTS)
-
 try:
-    left = int(sys.argv[1])
-except ValueError:
-    print("A must be an integer", file=sys.stderr)
-    sys.exit(ErrorCode.INVALID_TYPE)
+    if len(sys.argv) < 3:
+        raise IndexError("Missing parameters")
 
-try:
-    right = int(sys.argv[2])
-except ValueError:
-    print("B must be an integer", file=sys.stderr)
-    sys.exit(ErrorCode.INVALID_TYPE)
+    try:
+        left = int(sys.argv[1])
+    except ValueError:
+        raise TypeError("A must be an integer") from None
 
-if left < 1:
-    print("A must be a natural number", file=sys.stderr)
-    sys.exit(ErrorCode.INVALID_VALUE)
+    try:
+        right = int(sys.argv[2])
+    except ValueError:
+        raise TypeError("B must be an integer") from None
 
-if right < 1:
-    print("B must be a natural number", file=sys.stderr)
-    sys.exit(ErrorCode.INVALID_VALUE)
+    if left < 1:
+        raise ValueError("A must be a natural number")
 
-if right < left:
-    print("B must not be less than A", file=sys.stderr)
-    sys.exit(ErrorCode.INVALID_VALUE)
+    if right < 1:
+        raise ValueError("B must be a natural number")
 
-r = primelist.prime_list(left, right)
+    if right < left:
+        raise ValueError("B must not be less than A")
 
-for n in r:
-    print(n)
+    r = primelist.prime_list(left, right)
+
+    for n in r:
+        print(n)
+except Exception as e:
+    print(e, file=sys.stderr)
+    sys.exit(1)
