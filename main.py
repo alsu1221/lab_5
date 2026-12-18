@@ -24,15 +24,6 @@ try:
     except ValueError:
         raise TypeError("B must be an integer") from None
 
-    if left < 1:
-        raise ValueError("A must be a natural number")
-
-    if right < 1:
-        raise ValueError("B must be a natural number")
-
-    if right < left:
-        raise ValueError("B must not be less than A")
-
     r = primelist.prime_list(left, right)
 
     for n in r:
