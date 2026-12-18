@@ -37,6 +37,12 @@ try:
 
     for n in r:
         print(n)
-except Exception as e:
+except IndexError as e:
     print(e, file=sys.stderr)
-    sys.exit(1)
+    sys.exit(ErrorCode.NOT_ENOUGH_ARGUMENTS)
+except TypeError as e:
+    print(e, file=sys.stderr)
+    sys.exit(ErrorCode.INVALID_TYPE)
+except ValueError as e:
+    print(e, file=sys.stderr)
+    sys.exit(ErrorCode.INVALID_VALUE)
